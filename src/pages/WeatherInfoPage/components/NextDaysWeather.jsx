@@ -21,8 +21,8 @@ function NextDaysWeather({ weatherInfoData }) {
     const tomorrowSky18 = tomorrow18?.value
 
     return (
-        <article className="card-item">
-            {tomorrowName + ' ' + tomorrowNumber}
+        <article className="card-item forecast-card">
+            <h2 className="forecast-title">Mañana · {tomorrowName} {tomorrowNumber}</h2>
             <div className='sub-card'>
 
                 <div className='sub-card-item'>

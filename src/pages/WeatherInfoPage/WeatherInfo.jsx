@@ -28,7 +28,7 @@ function WeatherInfo() {
   const humidity = currentDataObj?.value
 
   return (
-    <>
+    <main className="weather-container">
       {errorGettingWeather ?
         (
           <>
@@ -40,20 +40,26 @@ function WeatherInfo() {
         )
         :
         (
-          <div className="weather-container">
+          <>
             <Header title2={selectedMunicip?.name} showTitle2 />
 
-            <section className="weather-card">
-              <article className="card-item">{skyDescription}
+            <section className="weather-card" aria-label={`Pronóstico del tiempo para ${selectedMunicip?.name || 'la localidad'}`}>
+              <article className="card-item current-condition">
+                <div className="condition-copy">
+                  <p className="metric-label">Condición actual</p>
+                  <h2>{skyDescription || 'Sin datos'}</h2>
+                </div>
                 <WeatherIcon stateSky={skyCode} />
               </article>
 
-              <article className="card-item">Temperatura actual
-                <h1>{temperature ? `${temperature}ºC` : '-'}</h1>
+              <article className="card-item">
+                <h2 className="metric-label">Temperatura actual</h2>
+                <p className="metric-value">{temperature != null && temperature !== '' ? `${temperature}ºC` : '-'}</p>
               </article>
 
-              <article className="card-item">Humedad
-                <h1>{humidity ? `${humidity}%` : '-'}</h1>
+              <article className="card-item">
+                <h2 className="metric-label">Humedad</h2>
+                <p className="metric-value">{humidity != null && humidity !== '' ? `${humidity}%` : '-'}</p>
               </article>
 
               <NextDaysWeather weatherInfoData={weatherDataDay1} />
@@ -61,12 +67,10 @@ function WeatherInfo() {
             </section>
 
             <button className='button-back' aria-label="Volver a la página principal para hacer una nueva búsqueda" onClick={() => navigate("/")} >Nueva búsqueda</button>
-          </div >
+          </>
         )
       }
-
-    </>
-
+    </main>
   );
 }
 

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useWeatherData } from "../../services/useWeatherData";
 import { useWeatherContext } from "../../context/WeatherContext";
 import { useNavigate } from "react-router-dom";
-import '../../styles/landing.css';
+import '../../styles/Landing.css';
 import Lottie from "lottie-react";
 import loadingAnimation from "../../images/Sandy-loading.json";
 import { provinces } from "../../utils/provinces";
@@ -10,7 +10,8 @@ import { provinces } from "../../utils/provinces";
 const LandingPage = () => {
     const { getDataMunicipality, getMunicipalityWeather } = useWeatherData();
     const { selectedProvince, setSelectedProvince,
-        municipalities, selectedMunicip, setSelectedMunicip, isLoading, isLoadingWeather, setIsLoadingWeather } = useWeatherContext();
+        municipalities, selectedMunicip, setSelectedMunicip, isLoading, isLoadingWeather, setIsLoadingWeather,
+        municipalityError } = useWeatherContext();
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -60,6 +61,10 @@ const LandingPage = () => {
             return <option value="" disabled>Cargando datos...</option>;
         }
 
+        if (municipalityError) {
+            return <option value="" disabled>Municipios no disponibles</option>;
+        }
+
         if (!municipalities?.length) {
             return <option value="" disabled>Selecciona un municipio</option>;
         }
@@ -78,39 +83,64 @@ const LandingPage = () => {
 
     return (
         <>
-            <main className="container" >
-                <h1 className="app-title">WeatherInfo</h1>
-                {/* Selector de provincia */}
+            <main className="container">
+                <section className="landing-panel" aria-labelledby="app-title">
+                    <p className="eyebrow">PRONÓSTICO LOCAL · ESPAÑA</p>
+                    <h1 className="app-title" id="app-title">WeatherInfo</h1>
+                    <p className="landing-description">Tu tiempo, claro y al momento.</p>
 
-                {isLoadingWeather ? (
-                    <Lottie
-                        animationData={loadingAnimation}
-                        loop={true}
-                        style={{ width: 150, height: 150 }}
-                    />
-                )
-                    :
-                    (
-                        <>
-                            <select className="select form-item" value={selectedProvince} aria-label="Selecciona una provincia" onChange={handleSelectProvince} >
+                    {isLoadingWeather ? (
+                        <div className="loading-state" role="status" aria-label="Consultando el tiempo">
+                            <Lottie
+                                animationData={loadingAnimation}
+                                loop={true}
+                                style={{ width: 150, height: 150 }}
+                            />
+                        </div>
+                    ) : (
+                        <div className="weather-search">
+                            <h2 className="search-heading">Busca una localidad</h2>
+                            <label className="form-label" htmlFor="province">Provincia</label>
+                            <select
+                                id="province"
+                                className="select form-item"
+                                value={selectedProvince}
+                                aria-label="Selecciona una provincia"
+                                onChange={handleSelectProvince}
+                            >
                                 <option value="" disabled>Selecciona una provincia</option>
-                                {provinces?.map((province, key) => (
-                                    <option key={province?.code} value={province?.code} >
+                                {provinces?.map((province) => (
+                                    <option key={province?.code} value={province?.code}>
                                         {province.name}
                                     </option>
                                 ))}
                             </select>
 
-                            {/* Selector de municipio */}
-                            <select className="select form-item" aria-label="Selecciona un municipio" value={selectedMunicip?.id || ''} onChange={handleSelectMunicip} disabled={!selectedProvince}  >
+                            <label className="form-label" htmlFor="municipality">Municipio</label>
+                            <select
+                                id="municipality"
+                                className="select form-item"
+                                aria-label="Selecciona un municipio"
+                                value={selectedMunicip?.id || ''}
+                                onChange={handleSelectMunicip}
+                                disabled={!selectedProvince}
+                            >
                                 {renderMunicipalityOptions()}
                             </select>
+                            {municipalityError && <p className="form-error" role="alert">{municipalityError}</p>}
 
-                            <button className="button form-item" disabled={!selectedProvince || !selectedMunicip?.id} aria-disabled={!selectedProvince || !selectedMunicip?.id} onClick={handleSubmit}>Consultar</button>
-                        </>
+                            <button
+                                className="button form-item"
+                                disabled={!selectedProvince || !selectedMunicip?.id}
+                                aria-disabled={!selectedProvince || !selectedMunicip?.id}
+                                onClick={handleSubmit}
+                            >
+                                Consultar el tiempo
+                                <span aria-hidden="true"> →</span>
+                            </button>
+                        </div>
                     )}
-
-
+                </section>
             </main>
         </>
     );

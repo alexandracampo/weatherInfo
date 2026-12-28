@@ -16,6 +16,7 @@ export const WeatherProvider = ({ children }) => {
     const [isLoading, setIsLoading] = useState(false);
     const [isLoadingWeather, setIsLoadingWeather] = useState(false);
     const [errorGettingWeather, setErrorGettingWeather] = useState(false);
+    const [municipalityError, setMunicipalityError] = useState("");
 
     return (
         <WeatherContext.Provider
@@ -34,6 +35,8 @@ export const WeatherProvider = ({ children }) => {
                 setIsLoading,
                 isLoadingWeather,
                 setIsLoadingWeather,
+                municipalityError,
+                setMunicipalityError,
                 weatherDataDay1,
                 setWeatherDataDay1,
                 weatherDataDay2,

@@ -1,124 +1,225 @@
-/* Contenedor principal */
 .container {
+    position: relative;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    background-image: url('../images/background3.webp');
-    background-size: cover;
-    background-position: center;
-    font-family: 'Montserrat', sans-serif;
+    min-height: 100svh;
+    overflow: hidden;
+    padding: 2rem;
+    background: #f3f7fa;
 }
 
-/* titulo presentación */
+.container::before,
+.container::after {
+    position: absolute;
+    z-index: 0;
+    border-radius: 50%;
+    background: #e4f0f5;
+    content: "";
+    pointer-events: none;
+}
+
+.container::before {
+    top: -18rem;
+    right: -10rem;
+    width: 40rem;
+    height: 40rem;
+}
+
+.container::after {
+    bottom: -26rem;
+    left: -15rem;
+    width: 48rem;
+    height: 48rem;
+    background: #eaf3f6;
+}
+
+.landing-panel {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 410px);
+    align-items: center;
+    gap: clamp(3rem, 8vw, 7rem);
+    width: min(100%, 1080px);
+    padding: 3.5rem 1rem;
+    animation: slideIn 0.6s ease-out both;
+}
+
+.eyebrow {
+    grid-column: 1;
+    align-self: end;
+    margin-bottom: -1.3rem;
+    color: #287c83;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
 .app-title {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 3rem;
-    font-weight: 900;
-    margin-bottom: 5rem;
-    background: linear-gradient(90deg, #10847c, #C53678);
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: 2px;
-    display: inline-block;
-    animation: slideIn 0.8s ease-out forwards;
-    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.15);
+    grid-column: 1;
+    align-self: end;
+    color: #183449;
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.08;
+}
+
+.landing-description {
+    grid-column: 1;
+    align-self: start;
+    max-width: 28rem;
+    margin-top: -1.6rem;
+    color: #566b78;
+    font-size: 1.1rem;
+    line-height: 1.7;
 }
 
 @keyframes slideIn {
-    0% {
-        transform: translateY(-20px);
+    from {
+        transform: translateY(10px);
         opacity: 0;
     }
 
-    100% {
+    to {
         transform: translateY(0);
         opacity: 1;
     }
 }
 
-@media (max-width: 768px) {
-    .app-title {
-        font-size: 2rem;
-        margin-bottom: 1.5rem;
-    }
+.weather-search {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    display: grid;
+    gap: 0.7rem;
+    padding: 2rem;
+    border: 1px solid #e2eaf0;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 12px 34px rgba(27, 59, 76, 0.07);
 }
 
-@media (max-width: 480px) {
-    .app-title {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-    }
+.search-heading {
+    margin-bottom: 0.35rem;
+    color: #203b4d;
+    font-size: 1.15rem;
+    font-weight: 700;
 }
 
+.form-label {
+    margin-top: 0.35rem;
+    color: #435967;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
 
-/* Selects y botones */
+.form-error {
+    color: #a34040;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
 .form-item {
-    margin: 10px 0;
-    font-size: 1rem;
-    padding: 12px 16px;
+    width: 100%;
+    min-height: 50px;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid #d6e0e7;
     border-radius: 10px;
-    border: 1px solid #ccc;
-    background-color: rgba(249, 249, 249, 0.9);
-    width: 280px;
-    height: 45px;
-    outline: none;
-    transition: all 0.2s ease;
+    background-color: #fff;
+    color: #263d4c;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-item:focus {
-    border-color: #10847c;
-    box-shadow: 0 0 5px rgba(16, 132, 124, 0.4);
+    border-color: #338b92;
+    box-shadow: 0 0 0 3px rgba(51, 139, 146, 0.15);
+    outline: none;
 }
 
 .form-item:not(:disabled):hover {
     cursor: pointer;
-    color: #10847c;
 }
 
-/* Botón consultar */
 .button.form-item {
-    background-color: #10847c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.5rem;
+    border: 0;
+    background: #247c83;
     color: #fff;
     font-weight: 600;
-    border: none;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .button.form-item:disabled {
-    background-color: #ccc;
+    background: #aab9c0;
     cursor: not-allowed;
 }
 
 .button.form-item:hover:not(:disabled) {
-    background-color: #0d6f63;
-    transform: translateY(-2px);
+    transform: translateY(-1px);
+    background: #1b6870;
 }
 
-/* Opción de select por defecto */
-select option[disabled] {
-    color: #888;
+.loading-state {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    border: 1px solid #e2eaf0;
+    border-radius: 20px;
+    background: #fff;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 700px) {
     .container {
-        padding: 1rem;
+        padding: 1.25rem;
+    }
+
+    .landing-panel {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        padding: 2rem 0;
+    }
+
+    .eyebrow,
+    .app-title,
+    .landing-description,
+    .weather-search,
+    .loading-state {
+        grid-column: 1;
+    }
+
+    .eyebrow {
+        margin-bottom: -0.8rem;
+    }
+
+    .landing-description {
+        margin-top: -0.75rem;
+    }
+
+    .weather-search,
+    .loading-state {
+        grid-row: auto;
+        margin-top: 0.5rem;
+        padding: 1.4rem;
     }
 }
 
-@media (max-width: 360px) {
-    .container {
-        padding: 1rem;
+@media (prefers-reduced-motion: reduce) {
+    .landing-panel {
+        animation: none;
     }
 
-    .form-item {
-        width: 100%;
-    }
-
+    .form-item,
     .button.form-item {
-        width: 100%;
+        transition: none;
     }
 }
